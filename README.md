@@ -2,25 +2,26 @@
 
 WhatBreach is an OSINT tool that simplifies the task of discovering what breaches an email address has been discovered in. WhatBreach provides a simple and effective way to search either multiple, or a single email address and discover all known breaches that this email has been seen in. From there WhatBreach is capable of downloading the database if it is publicly available, downloading the pastes the email was seen in, or searching the domain of the email for further investigation. To perform this task successfully WhatBreach takes advantage of the following websites and/or API's:
 
- - WhatBreach takes advantage of [haveibeenpwned.com](https://haveibeenpwned.com/)'s API. HIBP's API is no longer free and costs 3.50 USD per month. To get an API key please see [here](https://haveibeenpwned.com/API/Key)
- - WhatBreach takes advantage of [dehashed.com](https://dehashed.com/) in order to discover if the database has been seen in a breach before. WhatBreach provides a link to a dehashed search for effective downloading
- - WhatBreach takes advantage of [hunter.io](https://hunter.io/)'s API (requires free API token) this allows simple and effective domain searching and will provide further information on the domain being searched along with store the discovered results in a file for later processing
- - WhatBreach takes advantage of pastes from [pastebin.com](https://pastebin.com/) that have been found from HIBP. It will also provide a link to the paste that the breach was seen in and is capable of downloading the raw paste if requested
- - WhatBreach takes advantage of [databases.today](https://databases.today/) to download the databases off the website. This allows a simple and effective way of downloading databases without having to search manually
- - WhatBreach takes advantage of [weleakinfo.com](https://weleakinfo.com/)'s API (requires free API token) this provides an extra search for the email in order to discover even more public breaches
- - WhatBreach takes advantage of [emailrep.io](https://emailrep.io/)'s simple open API to search for possible profiles associated with an email, it also dumps all information discovered into a file for further processing
+- WhatBreach takes advantage of [haveibeenpwned.com](https://haveibeenpwned.com/)'s API. HIBP's API is no longer free and costs 3.50 USD per month. To get an API key please see [here](https://haveibeenpwned.com/API/Key)
+- WhatBreach takes advantage of [dehashed.com](https://dehashed.com/) in order to discover if the database has been seen in a breach before. WhatBreach provides a link to a dehashed search for effective downloading
+- WhatBreach takes advantage of [hunter.io](https://hunter.io/)'s API (requires free API token) this allows simple and effective domain searching and will provide further information on the domain being searched along with store the discovered results in a file for later processing
+- WhatBreach takes advantage of pastes from [pastebin.com](https://pastebin.com/) that have been found from HIBP. It will also provide a link to the paste that the breach was seen in and is capable of downloading the raw paste if requested
+- WhatBreach takes advantage of [databases.today](https://databases.today/) to download the databases off the website. This allows a simple and effective way of downloading databases without having to search manually
+- WhatBreach takes advantage of [weleakinfo.com](https://weleakinfo.com/)'s API (requires free API token) this provides an extra search for the email in order to discover even more public breaches
+- WhatBreach takes advantage of [emailrep.io](https://emailrep.io/)'s simple open API to search for possible profiles associated with an email, it also dumps all information discovered into a file for further processing
 
 Some interesting features of WhatBreach include the following:
- 
- - Ability to detect if the email is a ten minute email or not and prompt to process it or not
- - Check the email for deliverable status using hunter.io
- - Ability to throttle the requests in order to help prevent HIBP from blocking you
- - Download the databases (since they are large) into a directory of your choice
- - Search either a single email or a text file containing one email per line
+
+- Ability to detect if the email is a ten minute email or not and prompt to process it or not
+- Check the email for deliverable status using hunter.io
+- Ability to throttle the requests in order to help prevent HIBP from blocking you
+- Download the databases (since they are large) into a directory of your choice
+- Search either a single email or a text file containing one email per line
 
 # Examples
 
 Help page:
+
 ```
 usage: whatbreach.py [-h] [-e EMAIL] [-l PATH] [-nD] [-nP] [-sH] [-wL] [-dP]
                      [-vH] [-cT] [-d] [-s DIRECTORY-PATH] [--throttle TIME]
@@ -62,13 +63,14 @@ misc opts:
 ```
 
 Simple email search:
+
 ```
 python whatbreach.py -e user1337@gmail.com
 
-	                                                    _____ 
+	                                                    _____
 	   _ _ _ _       _   _____                 _       |___  |
 	  | | | | |_ ___| |_| __  |___ ___ ___ ___| |_       |  _|
-	  | | | |   | .'|  _| __ -|  _| -_| .'|  _|   |      |_|  
+	  | | | |   | .'|  _| __ -|  _| -_| .'|  _|   |      |_|
 	  |_____|_|_|__,|_| |_____|_| |___|__,|___|_|_|[][][]|_|
 	Find emails and their associated leaked databases.. v0.1.5
 
@@ -87,18 +89,19 @@ Bolt                 | https://www.dehashed.com/search?query=Bolt
 Dropbox              | https://www.dehashed.com/search?query=Dropbox
 Lastfm               | https://www.dehashed.com/search?query=Lastfm
 Apollo               | https://www.dehashed.com/search?query=Apollo
-OnlinerSpambot       | N/A                           
+OnlinerSpambot       | N/A
 ---------------------------------------------------------------------------
 ```
 
 Searching with weleakinfo and haveibeenpwned:
+
 ```
 python whatbreach.py -e user1337@gmail.com -wL
 
-	                                                    _____ 
+	                                                    _____
 	   _ _ _ _       _   _____                 _       |___  |
 	  | | | | |_ ___| |_| __  |___ ___ ___ ___| |_       |  _|
-	  | | | |   | .'|  _| __ -|  _| -_| .'|  _|   |      |_|  
+	  | | | |   | .'|  _| __ -|  _| -_| .'|  _|   |      |_|
 	  |_____|_|_|__,|_| |_____|_| |___|__,|___|_|_|[][][]|_|
 	Find emails and their associated leaked databases.. v0.1.5
 
@@ -118,7 +121,7 @@ Apollo               | https://www.dehashed.com/search?query=Apollo
 MyFitnessPal         | https://www.dehashed.com/search?query=MyFitnessPal
 500px                | https://www.dehashed.com/search?query=500px
 Collection 4         | https://www.dehashed.com/search?query=Collection 4
-OnlinerSpambot       | N/A                           
+OnlinerSpambot       | N/A
 LinkedIn             | https://www.dehashed.com/search?query=LinkedIn
 Dropbox.com          | https://www.dehashed.com/search?query=Dropbox.com
 500px.com            | https://www.dehashed.com/search?query=500px.com
@@ -137,13 +140,14 @@ LinkedIn.com         | https://www.dehashed.com/search?query=LinkedIn.com
 ```
 
 Downloading public databases:
+
 ```
 python whatbreach.py -e user1337@gmail.com -d
 
-	                                                    _____ 
+	                                                    _____
 	   _ _ _ _       _   _____                 _       |___  |
 	  | | | | |_ ___| |_| __  |___ ___ ___ ___| |_       |  _|
-	  | | | |   | .'|  _| __ -|  _| -_| .'|  _|   |      |_|  
+	  | | | |   | .'|  _| __ -|  _| -_| .'|  _|   |      |_|
 	  |_____|_|_|__,|_| |_____|_| |___|__,|___|_|_|[][][]|_|
 	Find emails and their associated leaked databases.. v0.1.5
 
@@ -162,7 +166,7 @@ Bolt                 | https://www.dehashed.com/search?query=Bolt
 Dropbox              | https://www.dehashed.com/search?query=Dropbox
 Lastfm               | https://www.dehashed.com/search?query=Lastfm
 Apollo               | https://www.dehashed.com/search?query=Apollo
-OnlinerSpambot       | N/A                           
+OnlinerSpambot       | N/A
 ---------------------------------------------------------------------------
 [ i ] searching for downloadable databases using query: dailymotion
 [ w ] no databases appeared to be present and downloadable related to query: Dailymotion
@@ -191,13 +195,14 @@ OnlinerSpambot       | N/A
 ```
 
 Using hunter.io for domain hunting and throttling the requests to attempt prevention of HIBP from blocking you:
+
 ```
 python whatbreach.py -e user1337@fbi.com -sH --throttle 35
 
-	                                                    _____ 
+	                                                    _____
 	   _ _ _ _       _   _____                 _       |___  |
 	  | | | | |_ ___| |_| __  |___ ___ ___ ___| |_       |  _|
-	  | | | |   | .'|  _| __ -|  _| -_| .'|  _|   |      |_|  
+	  | | | |   | .'|  _| __ -|  _| -_| .'|  _|   |      |_|
 	  |_____|_|_|__,|_| |_____|_| |___|__,|___|_|_|[][][]|_|
 	Find emails and their associated leaked databases.. v0.1.5
 
@@ -243,13 +248,14 @@ python whatbreach.py -e user1337@fbi.com -sH --throttle 35
 ```
 
 Checking for ten minute emails:
-```
-python whatbreach.py -l test.txt -cT 
 
-	                                                    _____ 
+```
+python whatbreach.py -l test.txt -cT
+
+	                                                    _____
 	   _ _ _ _       _   _____                 _       |___  |
 	  | | | | |_ ___| |_| __  |___ ___ ___ ___| |_       |  _|
-	  | | | |   | .'|  _| __ -|  _| -_| .'|  _|   |      |_|  
+	  | | | |   | .'|  _| __ -|  _| -_| .'|  _|   |      |_|
 	  |_____|_|_|__,|_| |_____|_| |___|__,|___|_|_|[][][]|_|
 	Find emails and their associated leaked databases.. v0.1.5
 
@@ -269,20 +275,21 @@ Bolt                 | https://www.dehashed.com/search?query=Bolt
 Dropbox              | https://www.dehashed.com/search?query=Dropbox
 Lastfm               | https://www.dehashed.com/search?query=Lastfm
 Apollo               | https://www.dehashed.com/search?query=Apollo
-OnlinerSpambot       | N/A                           
+OnlinerSpambot       | N/A
 ---------------------------------------------------------------------------
 [ w ] email: userl337@uhren.com appears to be a ten minute email
 [ ? ] would you like to process the email[y/N]: n
 ```
 
 Searching for profiles associated with the email:
+
 ```
 python whatbreach.py -e user@gmail.com -cA
 
-                                                            _____ 
+                                                            _____
            _ _ _ _       _   _____                 _       |___  |
           | | | | |_ ___| |_| __  |___ ___ ___ ___| |_       |  _|
-          | | | |   | .'|  _| __ -|  _| -_| .'|  _|   |      |_|  
+          | | | |   | .'|  _| __ -|  _| -_| .'|  _|   |      |_|
           |_____|_|_|__,|_| |_____|_| |___|__,|___|_|_|[][][]|_|
         Find emails and their associated leaked databases.. v0.1.8
 
@@ -309,5 +316,7 @@ During my time in information technology, during researching and doing OSINT, I 
 
 # Shoutouts
 
- - [NullArray](https://github.com/NullArray) for providing me with the idea for the hash checking and the idea for the databases.today downloads, as well as being an awesome and supportive person at all times.
- - [khast3x](https://github.com/khast3x) (or as you know him the creator of [h8mail](https://github.com/khast3x/h8mail)) for being supportive and and overall enjoyable person. The best way to find the data in the databases downloaded from this tool is to use [h8mail](https://github.com/khast3x/h8mail), it's quick, efficient, and easy. Go check it out.
+- [NullArray](https://github.com/NullArray) for providing me with the idea for the hash checking and the idea for the databases.today downloads, as well as being an awesome and supportive person at all times.
+- [khast3x](https://github.com/khast3x) (or as you know him the creator of [h8mail](https://github.com/khast3x/h8mail)) for being supportive and and overall enjoyable person. The best way to find the data in the databases downloaded from this tool is to use [h8mail](https://github.com/khast3x/h8mail), it's quick, efficient, and easy. Go check it out.
+
+# BurboToost
